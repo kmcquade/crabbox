@@ -683,6 +683,7 @@ func (b *backend) prepareLease(ctx context.Context, cfg Config, inst tartInstanc
 	target := sshTargetFromConfig(cfg, ip)
 	target.Port = sshPort
 	target.FallbackPorts = []string{}
+	target.SSHConfigProxy = true
 	target.ReadyCheck = "uname -s && test -d ~"
 	if wait {
 		if err := waitForSSHReady(ctx, &target, b.rt.Stderr, "tart ssh", bootstrapWaitTimeout(cfg)); err != nil {

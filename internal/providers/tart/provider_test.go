@@ -183,6 +183,12 @@ func TestPrepareLeaseSetsPublicHost(t *testing.T) {
 	if lt.SSH.Host != "192.0.2.10" {
 		t.Fatalf("SSH.Host = %q, want 192.0.2.10", lt.SSH.Host)
 	}
+	if !lt.SSH.SSHConfigProxy {
+		t.Fatal("SSHConfigProxy = false, want true so Tart readiness uses ssh_config")
+	}
+	if len(lt.SSH.FallbackPorts) != 0 {
+		t.Fatalf("FallbackPorts = %v, want none for Tart ssh_config targets", lt.SSH.FallbackPorts)
+	}
 }
 
 func TestListInstancesFiltersCrabboxPrefix(t *testing.T) {
